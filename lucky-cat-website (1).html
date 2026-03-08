@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Cat Coffee & Kitchen · Kuningan, Jakarta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #1A0F06;
+    --roast: #2E1A0A;
+    --bark: #4A2C12;
+    --caramel: #C8853A;
+    --cream: #F5EDD6;
+    --latte: #D4B896;
+    --sage: #6B8F71;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GLOBAL TEXTURE PATTERN ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    opacity: 0.025;
+    background-image:
+      repeating-linear-gradient(45deg, var(--caramel) 0px, var(--caramel) 1px, transparent 1px, transparent 12px),
+      repeating-linear-gradient(-45deg, var(--caramel) 0px, var(--caramel) 1px, transparent 1px, transparent 12px);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(26,15,6,0.95), transparent);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; letter-spacing: 1px; color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--caramel); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--latte); text-decoration: none; font-size: 13px;
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    background: var(--caramel); color: var(--espresso) !important;
+    padding: 10px 22px; border-radius: 2px; font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--cream) !important; color: var(--espresso) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+    padding: 0 0 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(74,44,18,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(200,133,58,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #0D0805 0%, #2E1A0A 40%, #1A0F06 100%);
+  }
+  /* Coffee stain texture in hero */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 300px 300px at 75% 25%, rgba(200,133,58,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 200px at 10% 60%, rgba(74,44,18,0.3) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8853a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* Decorative coffee ring */
+  .hero-ring {
+    position: absolute; top: 15%; right: 8%;
+    width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid rgba(200,133,58,0.15);
+    animation: slowspin 30s linear infinite;
+  }
+  .hero-ring::before {
+    content: ''; position: absolute; inset: 20px; border-radius: 50%;
+    border: 1px solid rgba(200,133,58,0.08);
+  }
+  .hero-ring::after {
+    content: ''; position: absolute; inset: 60px; border-radius: 50%;
+    border: 1px dashed rgba(200,133,58,0.06);
+  }
+  @keyframes slowspin { to { transform: rotate(360deg); } }
+
+  /* Grain overlay */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px;
+    max-width: 760px;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--caramel); color: var(--espresso);
+    padding: 6px 14px; border-radius: 2px; font-size: 11px;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--espresso); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    line-height: 1.05; font-weight: 400; color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-title em { color: var(--caramel); font-style: italic; }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px); color: var(--latte);
+    line-height: 1.7; max-width: 480px; margin-bottom: 40px; font-weight: 300;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--caramel); color: var(--espresso);
+    padding: 16px 36px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--cream);
+    padding: 16px 36px; border: 1px solid rgba(245,237,214,0.3);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--cream); background: rgba(245,237,214,0.05); }
+
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 80px; z-index: 2;
+    display: flex; flex-direction: column; gap: 16px; align-items: flex-end;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; color: var(--caramel); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--latte); letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 2px;
+  }
+  .stat-divider { width: 1px; height: 40px; background: rgba(200,133,58,0.3); align-self: center; }
+
+  /* ── PROMO BANNER ── */
+  .promo-bar {
+    background: var(--caramel); color: var(--espresso);
+    text-align: center; padding: 14px 20px;
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    overflow: hidden;
+  }
+  .promo-scroll {
+    display: inline-flex; gap: 60px; animation: scrolling 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scrolling { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--caramel); font-weight: 500; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px); font-weight: 400;
+    line-height: 1.2; color: var(--white);
+  }
+  .section-title em { color: var(--caramel); font-style: italic; }
+
+  /* ── MENU ── */
+  #menu {
+    padding: 100px 60px;
+    background:
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='40' stroke='%23c8853a' stroke-width='0.5' fill='none' opacity='0.06'/%3E%3Ccircle cx='50' cy='50' r='20' stroke='%23c8853a' stroke-width='0.5' fill='none' opacity='0.04'/%3E%3C/svg%3E") center/120px 120px,
+      radial-gradient(ellipse at 0% 100%, rgba(200,133,58,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 0%, rgba(74,44,18,0.5) 0%, transparent 50%),
+      var(--roast);
+  }
+  .menu-header { max-width: 1200px; margin: 0 auto 60px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+  .menu-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab {
+    padding: 10px 20px; border: 1px solid rgba(200,133,58,0.3);
+    background: transparent; color: var(--latte); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 1px;
+    text-transform: uppercase; transition: all 0.2s; border-radius: 2px;
+  }
+  .tab.active, .tab:hover {
+    background: var(--caramel); color: var(--espresso);
+    border-color: var(--caramel); font-weight: 700;
+  }
+
+  .menu-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px;
+  }
+  .menu-item {
+    background: var(--bark); padding: 28px 32px;
+    transition: all 0.3s; cursor: default; position: relative;
+    border-bottom: 1px solid rgba(200,133,58,0.1);
+  }
+  .menu-item:hover { background: #5A3A1A; }
+  .menu-item:hover .item-arrow { opacity: 1; transform: translateX(0); }
+  .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 400; color: var(--white); line-height: 1.3;
+  }
+  .item-price {
+    font-size: 14px; color: var(--caramel); font-weight: 700;
+    white-space: nowrap; margin-top: 3px;
+  }
+  .item-desc { font-size: 13px; color: var(--latte); margin-top: 8px; line-height: 1.6; font-weight: 300; }
+  .item-tag {
+    display: inline-block; margin-top: 12px;
+    background: rgba(200,133,58,0.15); color: var(--caramel);
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 99px;
+  }
+  .item-arrow {
+    position: absolute; right: 20px; bottom: 20px;
+    color: var(--caramel); font-size: 18px;
+    opacity: 0; transform: translateX(-8px); transition: all 0.2s;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    padding: 100px 60px;
+    background:
+      url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40' fill='%23c8853a' fill-opacity='0.03'/%3E%3C/svg%3E") center/40px 40px,
+      radial-gradient(ellipse at 80% 50%, rgba(200,133,58,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 20%, rgba(46,26,10,0.8) 0%, transparent 50%),
+      var(--espresso);
+  }
+  .why-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-visual {
+    position: relative; height: 500px;
+  }
+  .why-card {
+    position: absolute; background: var(--roast); padding: 32px;
+    border-left: 3px solid var(--caramel);
+  }
+  .why-card:nth-child(1) { top: 0; left: 0; right: 80px; }
+  .why-card:nth-child(2) { top: 140px; left: 80px; right: 0; z-index: 2; background: var(--bark); }
+  .why-card:nth-child(3) { top: 300px; left: 0; right: 80px; }
+  .why-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .why-card-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 8px; }
+  .why-card-text { font-size: 13px; color: var(--latte); line-height: 1.7; font-weight: 300; }
+
+  .why-text .section-title { margin-bottom: 24px; }
+  .why-lead { font-size: 16px; color: var(--latte); line-height: 1.8; font-weight: 300; margin-bottom: 40px; }
+  .why-list { display: flex; flex-direction: column; gap: 16px; }
+  .why-point { display: flex; gap: 16px; align-items: flex-start; }
+  .why-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--caramel); margin-top: 6px; flex-shrink: 0; }
+  .why-point-text { font-size: 14px; color: var(--latte); line-height: 1.6; }
+  .why-point-text strong { color: var(--cream); font-weight: 500; }
+
+  /* ── PROMO ── */
+  #promo {
+    padding: 100px 60px;
+    background:
+      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='80' height='80' fill='none'/%3E%3Ccircle cx='0' cy='0' r='1' fill='%23c8853a' fill-opacity='0.15'/%3E%3Ccircle cx='40' cy='40' r='1' fill='%23c8853a' fill-opacity='0.1'/%3E%3Ccircle cx='80' cy='0' r='1' fill='%23c8853a' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='80' r='1' fill='%23c8853a' fill-opacity='0.15'/%3E%3Ccircle cx='80' cy='80' r='1' fill='%23c8853a' fill-opacity='0.15'/%3E%3C/svg%3E") center/80px 80px,
+      radial-gradient(ellipse at 50% 0%, rgba(200,133,58,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(74,44,18,0.4) 0%, transparent 60%),
+      var(--roast);
+  }
+  .promo-inner { max-width: 1200px; margin: 0 auto; }
+  .promo-header { text-align: center; margin-bottom: 60px; }
+  .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+  .promo-card {
+    position: relative; overflow: hidden; border-radius: 2px;
+    background: var(--bark); padding: 40px 36px;
+    border-top: 3px solid var(--caramel);
+    transition: transform 0.3s;
+  }
+  .promo-card:hover { transform: translateY(-4px); }
+  .promo-card.featured { background: var(--caramel); border-color: transparent; }
+  .promo-card.featured * { color: var(--espresso) !important; }
+  .promo-card.featured .promo-badge { background: var(--espresso); color: var(--caramel) !important; }
+
+  .promo-badge {
+    display: inline-block; background: rgba(200,133,58,0.2);
+    color: var(--caramel); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px;
+  }
+  .promo-title { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--white); margin-bottom: 12px; line-height: 1.2; }
+  .promo-desc { font-size: 14px; color: var(--latte); line-height: 1.7; margin-bottom: 24px; font-weight: 300; }
+  .promo-cta { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); text-decoration: none; }
+  .promo-deco { position: absolute; right: -20px; bottom: -20px; font-size: 100px; opacity: 0.06; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    padding: 100px 60px;
+    background:
+      url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 10 Q120 50 190 100 Q120 150 100 190 Q80 150 10 100 Q80 50 100 10Z' stroke='%23c8853a' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3C/svg%3E") center/200px 200px,
+      radial-gradient(ellipse at 30% 70%, rgba(200,133,58,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 30%, rgba(46,26,10,0.6) 0%, transparent 50%),
+      var(--espresso);
+  }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 16px; }
+  .rating-big {
+    text-align: center; margin-bottom: 60px;
+    font-family: 'Playfair Display', serif;
+  }
+  .rating-num { font-size: 72px; color: var(--caramel); line-height: 1; }
+  .rating-stars { font-size: 24px; color: var(--caramel); letter-spacing: 4px; }
+  .rating-count { font-size: 13px; color: var(--latte); margin-top: 8px; }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2px; }
+  .review-card { background: var(--roast); padding: 32px; position: relative; }
+  .review-quote { font-family: 'Playfair Display', serif; font-size: 60px; color: var(--caramel); opacity: 0.3; line-height: 0.5; margin-bottom: 16px; }
+  .review-text { font-size: 14px; color: var(--latte); line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 20px; }
+  .review-author { font-size: 12px; color: var(--caramel); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── VISIT / CTA ── */
+  #visit {
+    padding: 100px 60px;
+    background:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z' stroke='%23c8853a' stroke-width='0.4' fill='none' opacity='0.07'/%3E%3C/svg%3E") center/60px 60px,
+      radial-gradient(ellipse at 0% 50%, rgba(200,133,58,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 50%, rgba(74,44,18,0.5) 0%, transparent 50%),
+      var(--bark);
+  }
+  .visit-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .visit-info .section-title { margin-bottom: 32px; }
+  .info-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .info-icon { font-size: 20px; margin-top: 2px; }
+  .info-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); margin-bottom: 4px; }
+  .info-val { font-size: 15px; color: var(--cream); font-weight: 300; line-height: 1.5; }
+  .info-val strong { color: var(--caramel); }
+
+  .visit-cta {
+    background: var(--roast); padding: 48px;
+    border-top: 3px solid var(--caramel); text-align: center;
+  }
+  .visit-cta h3 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--white); margin-bottom: 16px; }
+  .visit-cta p { font-size: 15px; color: var(--latte); line-height: 1.7; margin-bottom: 32px; font-weight: 300; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── ORDER BUTTONS ── */
+  .order-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .order-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 2px; font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; text-decoration: none; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .order-gofood { background: #E02424; color: white; }
+  .order-gofood:hover { background: #c01f1f; }
+  .order-grab { background: #00B14F; color: white; }
+  .order-grab:hover { background: #009940; }
+  .order-wa { background: #25D366; color: white; }
+  .order-wa:hover { background: #1eb855; }
+
+  /* ── FOOTER ── */
+  footer {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(200,133,58,0.06) 0%, transparent 70%),
+      #0D0805;
+    padding: 40px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+    border-top: 1px solid rgba(200,133,58,0.15);
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cream); }
+  .footer-logo span { color: var(--caramel); font-style: italic; }
+  .footer-text { font-size: 12px; color: #6A5030; }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a { font-size: 12px; color: var(--latte); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--caramel); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { display: none; }
+    #menu, #why, #promo, #reviews, #visit { padding: 60px 24px; }
+    .why-inner, .visit-inner { grid-template-columns: 1fr; gap: 40px; }
+    .why-visual { height: 380px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .menu-header { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Lucky <span>Cat</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#promo">Promo</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="https://wa.me/622152961475" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Open 24 Hours · Every Day
+    </div>
+    <h1 class="hero-title">
+      Good Coffee.<br>
+      <em>Any Hour.</em>
+    </h1>
+    <p class="hero-sub">
+      Your cozy corner in the heart of Kuningan — crafted drinks, hearty kitchen meals, and a warm rustic atmosphere that never closes.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#promo" class="btn-ghost">Today's Promo →</a>
+    </div>
+
+    <div class="order-row">
+      <a href="#" class="order-btn order-gofood">🟢 GoFood</a>
+      <a href="#" class="order-btn order-grab">🚗 GrabFood</a>
+      <a href="https://wa.me/622152961475" class="order-btn order-wa">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4.4★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">5,600+</div>
+      <div class="stat-label">Happy Guests</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Always Open</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="promo-scroll">
+    <span>☕ FREE UPGRADE ke Large untuk pembelian pertama via App &nbsp;·&nbsp;</span>
+    <span>🎉 Buy 2 Get 1 Free untuk menu Matcha Series &nbsp;·&nbsp;</span>
+    <span>🌙 Late Night Special: 10% off semua menu jam 22.00–04.00 &nbsp;·&nbsp;</span>
+    <span>📸 Foto & tag @luckycatcoffeekitchen untuk voucher Rp25.000 &nbsp;·&nbsp;</span>
+    <span>☕ FREE UPGRADE ke Large untuk pembelian pertama via App &nbsp;·&nbsp;</span>
+    <span>🎉 Buy 2 Get 1 Free untuk menu Matcha Series &nbsp;·&nbsp;</span>
+    <span>🌙 Late Night Special: 10% off semua menu jam 22.00–04.00 &nbsp;·&nbsp;</span>
+    <span>📸 Foto & tag @luckycatcoffeekitchen untuk voucher Rp25.000 &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">Our Menu</div>
+      <h2 class="section-title">Made with <em>Love</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab active" onclick="filterMenu('all', this)">All</button>
+      <button class="tab" onclick="filterMenu('coffee', this)">Coffee</button>
+      <button class="tab" onclick="filterMenu('non-coffee', this)">Non-Coffee</button>
+      <button class="tab" onclick="filterMenu('food', this)">Kitchen</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- Coffee -->
+    <div class="menu-item" data-cat="coffee">
+      <div class="item-header">
+        <div class="item-name">Signature Latte</div>
+        <div class="item-price">Rp 42.000</div>
+      </div>
+      <div class="item-desc">Espresso double shot, susu segar, dengan sentuhan caramel dan vanilla yang lembut.</div>
+      <div class="item-tag">Best Seller</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="coffee">
+      <div class="item-header">
+        <div class="item-name">Oat Matcha Latte</div>
+        <div class="item-price">Rp 45.000</div>
+      </div>
+      <div class="item-desc">Ceremonial grade matcha, oat milk creamy, tanpa rasa pahit berlebih. Favorit pelanggan.</div>
+      <div class="item-tag">New · Matcha Series</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="coffee">
+      <div class="item-header">
+        <div class="item-name">Cold Brew</div>
+        <div class="item-price">Rp 38.000</div>
+      </div>
+      <div class="item-desc">Diseduh 18 jam dengan biji pilihan. Smooth, bold, dan menyegarkan di segala waktu.</div>
+      <div class="item-tag">Coffee</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="coffee">
+      <div class="item-header">
+        <div class="item-name">Americano</div>
+        <div class="item-price">Rp 32.000</div>
+      </div>
+      <div class="item-desc">Espresso ristretto dipadukan air panas. Sederhana, pure, dan perfect untuk nugas.</div>
+      <div class="item-tag">Coffee</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <!-- Non-coffee -->
+    <div class="menu-item" data-cat="non-coffee">
+      <div class="item-header">
+        <div class="item-name">Taro Latte</div>
+        <div class="item-price">Rp 40.000</div>
+      </div>
+      <div class="item-desc">Taro premium, susu segar, dengan rasa creamy dan warna ungu yang instagrammable.</div>
+      <div class="item-tag">Non-Coffee</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="non-coffee">
+      <div class="item-header">
+        <div class="item-name">Brown Sugar Milk Tea</div>
+        <div class="item-price">Rp 38.000</div>
+      </div>
+      <div class="item-desc">Teh hitam pilihan, susu fresh, dengan lelehan brown sugar hangat di setiap tegukan.</div>
+      <div class="item-tag">Non-Coffee</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <!-- Food -->
+    <div class="menu-item" data-cat="food">
+      <div class="item-header">
+        <div class="item-name">Eggs Benedict</div>
+        <div class="item-price">Rp 68.000</div>
+      </div>
+      <div class="item-desc">Poached egg sempurna di atas toasted brioche, hollandaise sauce homemade, smoked beef.</div>
+      <div class="item-tag">Breakfast All Day</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="food">
+      <div class="item-header">
+        <div class="item-name">Chicken Pesto Pasta</div>
+        <div class="item-price">Rp 72.000</div>
+      </div>
+      <div class="item-desc">Penne al dente, ayam juicy, basil pesto segar dengan parmesan shavings dan cherry tomato.</div>
+      <div class="item-tag">Main Course</div>
+      <div class="item-arrow">→</div>
+    </div>
+    <div class="menu-item" data-cat="food">
+      <div class="item-header">
+        <div class="item-name">Lucky Cat Toast</div>
+        <div class="item-price">Rp 52.000</div>
+      </div>
+      <div class="item-desc">Thick toast artisan, smashed avocado, telur mata sapi, dan drizzle olive oil. Timeless.</div>
+      <div class="item-tag">Signature</div>
+      <div class="item-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-visual">
+      <div class="why-card">
+        <div class="why-card-icon">🌿</div>
+        <div class="why-card-title">Rustic & Cozy Atmosphere</div>
+        <div class="why-card-text">Pohon besar di tengah ruangan, hanging plants, dan pencahayaan hangat yang bikin betah berjam-jam.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">🌙</div>
+        <div class="why-card-title">Open 24 Hours, Every Day</div>
+        <div class="why-card-text">Satu-satunya cafe premium di area Kuningan yang tidak pernah tutup — tengah malam pun siap melayani.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">💻</div>
+        <div class="why-card-title">Work-Friendly Space</div>
+        <div class="why-card-text">WiFi kencang, colokan tersedia, dan suasana yang bikin produktif. Favorit para freelancer & remote worker.</div>
+      </div>
+    </div>
+    <div class="why-text">
+      <div class="section-label">Why Lucky Cat?</div>
+      <h2 class="section-title">More than just<br><em>a coffee shop</em></h2>
+      <p class="why-lead">Kami percaya bahwa kopi yang baik bisa membuat hari terasa berbeda — dan itu harusnya bisa dinikmati kapan saja, oleh siapa saja.</p>
+      <div class="why-list">
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div class="why-point-text"><strong>Ceremonial grade matcha & specialty coffee</strong> — bukan sekadar kopi biasa</div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div class="why-point-text"><strong>Full kitchen menu</strong> dari sarapan hingga makan malam — di Plaza Festival, Kuningan</div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div class="why-point-text"><strong>Staff yang ramah & attentive</strong> — banyak ulasan menyebut nama barista secara khusus</div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div class="why-point-text"><strong>4.4 bintang dari 5.600+ ulasan Google</strong> — kepercayaan terbukti</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section id="promo">
+  <div class="promo-inner">
+    <div class="promo-header">
+      <div class="section-label">Special Offers</div>
+      <h2 class="section-title">Promo <em>Spesial</em></h2>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card featured">
+        <div class="promo-badge">🔥 Terpopuler</div>
+        <div class="promo-title">Late Night Deal</div>
+        <div class="promo-desc">Nikmati 10% diskon untuk semua menu setiap malam pukul 22.00 hingga 04.00. Karena malam yang panjang butuh teman yang baik.</div>
+        <a href="https://wa.me/622152961475" class="promo-cta">Klaim Sekarang →</a>
+        <div class="promo-deco">🌙</div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">Matcha Series</div>
+        <div class="promo-title">Buy 2 Get 1 Free</div>
+        <div class="promo-desc">Pesan dua minuman dari Matcha Series kami dan dapatkan satu minuman gratis pilihan Anda. Berlaku setiap hari.</div>
+        <a href="https://wa.me/622152961475" class="promo-cta">Lihat Menu →</a>
+        <div class="promo-deco">🍵</div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">First Visit</div>
+        <div class="promo-title">Free Size Upgrade</div>
+        <div class="promo-desc">Kunjungan pertama? Upgrade ukuran minuman Anda ke Large secara gratis — tunjukkan halaman ini ke kasir kami.</div>
+        <a href="#visit" class="promo-cta">Temukan Kami →</a>
+        <div class="promo-deco">☕</div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">Social Media</div>
+        <div class="promo-title">Voucher Rp 25.000</div>
+        <div class="promo-desc">Foto momen kamu di Lucky Cat, tag @luckycatcoffeekitchen dan dapatkan voucher senilai Rp 25.000 untuk kunjungan berikutnya.</div>
+        <a href="https://www.instagram.com/luckycatcoffeekitchen/" class="promo-cta">Follow di Instagram →</a>
+        <div class="promo-deco">📸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title">Loved by <em>Jakarta</em></h2>
+    </div>
+    <div class="rating-big">
+      <div class="rating-num">4.4</div>
+      <div class="rating-stars">★★★★☆</div>
+      <div class="rating-count">Berdasarkan 5.621 ulasan di Google Maps</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-text">Tempat yang sangat cozy dan nyaman. Ada pohon besar di tengah ruangan dan tanaman gantung yang bikin suasana terasa segar. Makanan dan minumannya sangat enak, cocok untuk kapan saja.</div>
+        <div class="review-author">— Pengunjung Google Maps</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-text">Coba Oat Matcha Latte baru mereka — matchanya ceremonial grade jadi tidak pahit, oat milk-nya creamy. Harganya juga sangat reasonable. Definitely coming back.</div>
+        <div class="review-author">— Pengunjung Google Maps</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-text">Buka 24 jam itu really a game changer. Kalau lagi lembur atau butuh tempat meeting malam hari, Lucky Cat selalu jadi pilihan pertama. Service-nya juga ramah banget, terutama mba Carissa!</div>
+        <div class="review-author">— Pengunjung Google Maps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="visit-inner">
+    <div class="visit-info">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Come <em>Anytime</em></h2>
+
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">Parkir Selatan Plaza Festival<br>Jl. H.R. Rasuna Said C22, Kuningan<br>Jakarta Selatan 12940</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Hours</div>
+          <div class="info-val"><strong>Open 24 Hours</strong> — 7 hari seminggu, 365 hari setahun</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Contact</div>
+          <div class="info-val">+62 21 5296 1475<br><a href="https://www.instagram.com/luckycatcoffeekitchen/" style="color:var(--caramel); text-decoration:none;">@luckycatcoffeekitchen</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visit-cta">
+      <h3>Siap order sekarang?</h3>
+      <p>Pesan via delivery atau datang langsung — kami selalu siap menyambut kapan pun kamu tiba.</p>
+      <div class="cta-buttons">
+        <a href="#" class="order-btn order-gofood">🟢 GoFood</a>
+        <a href="#" class="order-btn order-grab">🚗 GrabFood</a>
+        <a href="https://wa.me/622152961475" class="order-btn order-wa">💬 WhatsApp</a>
+      </div>
+      <br>
+      <a href="https://maps.google.com/?cid=5763897493929416695" class="btn-ghost" style="display:inline-block; margin-top:8px; font-size:12px;">📍 Buka di Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lucky <span>Cat</span> Coffee & Kitchen</div>
+  <div class="footer-text">© 2025 Lucky Cat Coffee & Kitchen · Kuningan, Jakarta Selatan</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/luckycatcoffeekitchen/">Instagram</a>
+    <a href="https://wa.me/622152961475">WhatsApp</a>
+    <a href="https://maps.google.com/?cid=5763897493929416695">Maps</a>
+  </div>
+</footer>
+
+<script>
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Sticky nav background
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(26,15,6,0.97)';
+      nav.style.borderBottom = '1px solid rgba(200,133,58,0.15)';
+    } else {
+      nav.style.background = '';
+      nav.style.borderBottom = '';
+    }
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-item, .promo-card, .review-card, .why-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
